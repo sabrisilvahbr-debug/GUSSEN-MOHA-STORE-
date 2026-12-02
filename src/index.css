@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Rajdhani', 'Inter', sans-serif;
+  --color-ink: #07040d;
+  --color-night: #0f0820;
+  --color-plum: #1a0f33;
+  --color-neon: #a855f7;
+  --color-neon-soft: #c084fc;
+  --color-violet-deep: #6d28d9;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply min-h-dvh bg-ink font-sans text-zinc-100 antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgb(124 58 237 / 0.28), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgb(168 85 247 / 0.12), transparent 70%);
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-neon-soft;
+  }
+}
+
+@utility card {
+  @apply rounded-2xl border border-neon/30 bg-night/80 backdrop-blur-sm shadow-[0_0_0_1px_rgb(168_85_247/0.05),0_10px_30px_-10px_rgb(124_58_237/0.35)];
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-display text-lg font-bold tracking-wide uppercase transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility btn-primary {
+  @apply btn bg-gradient-to-r from-violet-deep to-neon text-white shadow-[0_0_24px_-4px_rgb(168_85_247/0.7)] hover:shadow-[0_0_32px_-2px_rgb(192_132_252/0.9)] hover:brightness-110;
+}
+
+@utility btn-ghost {
+  @apply btn border border-neon/50 bg-transparent text-neon-soft hover:bg-neon/10;
+}
+
+@utility btn-whatsapp {
+  @apply btn bg-emerald-600 text-white hover:bg-emerald-500 shadow-[0_0_20px_-6px_rgb(16_185_129/0.8)];
+}
+
+@utility input {
+  @apply min-h-12 w-full rounded-xl border border-neon/30 bg-ink/70 px-4 text-base text-zinc-100 placeholder:text-zinc-500 focus:border-neon-soft focus:outline-none focus:ring-2 focus:ring-neon/30;
+}
+
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-zinc-300;
+}
+
+@utility heading {
+  @apply font-display font-bold tracking-wide uppercase;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-up { animation: fade-up 0.35s ease-out both; }
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(168 85 247 / 0.55); }
+  50% { box-shadow: 0 0 0 10px rgb(168 85 247 / 0); }
+}
+.animate-pulse-glow { animation: pulse-glow 2.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
